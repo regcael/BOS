@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Operating System</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236b46c1'/%3E%3Cstop offset='100%25' stop-color='%230d9468'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23ede6f9'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%23e3f9f0'/%3E%3Crect x='14' y='34' width='36' height='16' rx='4' fill='%23ffffff' fill-opacity='0.94'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f3fb;
+    --surface: #ffffff;
+    --text: #140f1e;
+    --muted: #2c233d;
+    --line: rgba(107, 70, 193, 0.2);
+
+    /* Preferred Palette: Lavender, Purple, Mint, Emerald */
+    --lavender: #ede6f9;
+    --lavender-strong: #d4c2f4;
+    --purple: #6b46c1;
+    --purple-dark: #4c2d96;
+    --mint: #e3f9f0;
+    --mint-strong: #a7e8cc;
+    --emerald: #0d9468;
+    --emerald-dark: #065f42;
+
+    --shadow: 0 12px 32px rgba(56, 32, 107, 0.08);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.125rem; /* 18px comfortable base */
+    background: linear-gradient(180deg, var(--lavender) 0%, var(--bg) 32%, #f1fbf7 100%);
+    color: var(--text);
+    line-height: 1.72;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1040px, 92%); margin: 0 auto; }
+
+  /* Focused Landing Page Header (No external nav links) */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    width: min(1040px, 92%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.18rem;
+    color: var(--purple-dark);
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--purple);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+  .nav-cta:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+  }
+
+  section { padding: 48px 0; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--mint);
+    color: var(--emerald-dark);
+    border: 1.5px solid var(--mint-strong);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem; /* 16px min */
+    margin-bottom: 18px;
+    animation: floatSlow 4.5s ease-in-out infinite;
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  h1 {
+    font-size: clamp(2.15rem, 5vw, 3.3rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+    max-width: 820px;
+    color: var(--text);
+  }
+  .hero-kicker {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin: 0 0 12px;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 0 26px;
+    line-height: 1.72;
+  }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+    color: #fff;
+    padding: 15px 26px;
+    border-radius: 14px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(107, 70, 193, 0.28);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+  .btn:hover::after { transform: translateX(100%); }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(107, 70, 193, 0.36);
+  }
+  .btn:active { transform: translateY(0) scale(0.99); }
+
+  /* Scroll-reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 3.4vw, 2.25rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  .section-lead {
+    color: var(--muted);
+    max-width: 720px;
+    margin: 0 0 24px;
+    font-size: 1.12rem;
+    line-height: 1.72;
+  }
+
+  /* OPTION 1: The Group Chat Avalanche (Top Interactive Story) */
+  .avalanche-box {
+    background: linear-gradient(135deg, #241740 0%, #12332a 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 10s ease infinite;
+    color: #fff;
+    border-radius: 26px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .avalanche-box .section-title { color: #fff; }
+  .avalanche-box .lead-dark {
+    color: #f0ebfc;
+    font-size: 1.1rem;
+    max-width: 680px;
+    margin: 0 0 22px;
+  }
+  .chat-stage {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(237, 230, 249, 0.24);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .chat-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mint-strong);
+  }
+  .chat-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 150px;
+    justify-content: center;
+  }
+  .chat-placeholder {
+    text-align: center;
+    color: #e4dcf7;
+    font-size: 1.05rem;
+    padding: 24px 10px;
+  }
+  .msg {
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 1.04rem;
+    line-height: 1.55;
+    animation: popUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: opacity 0.45s ease, transform 0.45s ease, filter 0.45s ease;
+  }
+  @keyframes popUp {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .msg-task {
+    background: var(--lavender);
+    color: var(--text);
+    border-left: 5px solid var(--purple);
+    font-weight: 600;
+  }
+  .msg-task.buried {
+    opacity: 0.32;
+    transform: scale(0.96);
+    filter: blur(0.4px);
+  }
+  .msg-noise {
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text);
+  }
+  .msg-sender {
+    display: block;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--purple-dark);
+    margin-bottom: 2px;
+  }
+  .avalanche-status {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(237, 230, 249, 0.16);
+    border: 1px solid rgba(237, 230, 249, 0.35);
+    color: #fff;
+    font-size: 1.04rem;
+    font-weight: 600;
+    display: none;
+    animation: popUp 0.35s ease;
+  }
+  .avalanche-status.show { display: block; }
+
+  .os-rescue-card {
+    display: none;
+    background: linear-gradient(145deg, #ffffff 0%, var(--mint) 100%);
+    color: var(--text);
+    border: 2px solid var(--mint-strong);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+    animation: popUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .os-rescue-card.show { display: block; }
+  .os-rescue-title {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--purple-dark);
+    margin: 0 0 16px;
+  }
+  .os-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .os-meta-item {
+    background: #fff;
+    border: 1.5px solid var(--lavender-strong);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .os-meta-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin-bottom: 4px;
+  }
+  .os-meta-val {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .os-meta-val.done { color: var(--emerald-dark); }
+
+  .avalanche-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-mint {
+    background: var(--mint);
+    color: var(--emerald-dark);
+    border: 2px solid var(--mint-strong);
+    padding: 14px 22px;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+  .btn-mint:hover { background: var(--mint-strong); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    padding: 14px 22px;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s ease;
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* Switcher */
+  .switcher {
+    display: inline-flex;
+    gap: 6px;
+    background: var(--lavender);
+    border: 1.5px solid var(--lavender-strong);
+    border-radius: 14px;
+    padding: 6px;
+    margin: 8px 0 22px;
+  }
+  .switcher button {
+    border: 0;
+    background: transparent;
+    color: var(--purple-dark);
+    padding: 12px 24px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .switcher button.active {
+    background: var(--purple);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(107, 70, 193, 0.25);
+  }
+
+  .state-panel, .grid {
+    display: grid;
+    gap: 20px;
+  }
+  .state-panel { grid-template-columns: 1fr 1fr; }
+  .db-grid { grid-template-columns: repeat(3, 1fr); }
+  .scope-grid { grid-template-columns: repeat(2, 1fr); }
+  .term-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(56, 32, 107, 0.12);
+  }
+  .card[data-copy] { animation: popUp 0.35s ease; }
+  .card h3 {
+    margin: 10px 0 10px;
+    font-size: 1.35rem;
+    color: var(--text);
+  }
+  .card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .muted { font-size: 1.04rem; color: var(--muted); }
+
+  .tint-lavender {
+    background: linear-gradient(145deg, #ffffff 0%, var(--lavender) 100%);
+    border-color: var(--lavender-strong);
+  }
+  .tint-mint {
+    background: linear-gradient(145deg, #ffffff 0%, var(--mint) 100%);
+    border-color: var(--mint-strong);
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--purple);
+    color: #fff;
+    font-size: 1rem; /* 16px min */
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+  .tint-mint .pill { background: var(--emerald); }
+
+  /* Expandable DB cards */
+  .db-card { cursor: pointer; }
+  .db-detail {
+    display: none;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--line);
+    font-size: 1.06rem;
+    line-height: 1.7;
+    color: var(--text);
+    animation: popUp 0.28s ease;
+  }
+  .db-card[aria-expanded="true"] .db-detail { display: block; }
+  .db-hint {
+    font-size: 1rem; /* 16px min */
+    font-weight: 700;
+    color: var(--purple-dark);
+    margin-top: 14px;
+  }
+  .tint-mint .db-hint { color: var(--emerald-dark); }
+
+  .quote {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-left: 5px solid var(--purple);
+    background: var(--lavender);
+    border-radius: 0 16px 16px 0;
+    color: var(--text);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* FAQ */
+  .faq details {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(56, 32, 107, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .faq details[open] {
+    border-color: var(--purple);
+    box-shadow: 0 10px 24px rgba(107, 70, 193, 0.08);
+  }
+  .faq summary {
+    font-size: 1.12rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--purple-dark);
+    list-style: none;
+    padding-right: 24px;
+    position: relative;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--emerald-dark);
+    font-weight: 800;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p {
+    margin: 14px 0 0;
+    font-size: 1.08rem;
+    line-height: 1.72;
+    color: var(--muted);
+    animation: popUp 0.25s ease;
+  }
+
+  /* OPTION 2: The 3-Question Reality Check (Bottom Interactive) */
+  .reality-box {
+    background: var(--surface);
+    border: 2px solid var(--lavender-strong);
+    border-radius: 26px;
+    padding: 36px;
+    box-shadow: var(--shadow);
+  }
+  .reality-toggle {
+    display: inline-flex;
+    gap: 6px;
+    background: var(--lavender);
+    border: 1.5px solid var(--lavender-strong);
+    padding: 6px;
+    border-radius: 14px;
+    margin: 8px 0 22px;
+  }
+  .reality-toggle button {
+    border: 0;
+    background: transparent;
+    color: var(--purple-dark);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .reality-toggle button.active-chat {
+    background: var(--purple);
+    color: #fff;
+  }
+  .reality-toggle button.active-os {
+    background: var(--emerald);
+    color: #fff;
+  }
+  .reality-task-banner {
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .q-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .q-pill {
+    border: 2px solid var(--lavender-strong);
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 14px 16px;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .q-pill:hover { transform: translateY(-2px); }
+  .q-pill.selected {
+    background: var(--purple);
+    border-color: var(--purple-dark);
+    color: #fff;
+  }
+  .reality-box.os-mode .q-pill {
+    background: var(--mint);
+    border-color: var(--mint-strong);
+    color: var(--emerald-dark);
+  }
+  .reality-box.os-mode .q-pill.selected {
+    background: var(--emerald);
+    border-color: var(--emerald-dark);
+    color: #fff;
+  }
+  .reality-answer {
+    padding: 22px 24px;
+    border-radius: 18px;
+    background: var(--lavender);
+    border: 1.5px solid var(--lavender-strong);
+    color: var(--text);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    animation: popUp 0.25s ease;
+  }
+  .reality-box.os-mode .reality-answer {
+    background: var(--mint);
+    border-color: var(--mint-strong);
+    color: var(--emerald-dark);
+  }
+  .reality-answer strong {
+    display: block;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  /* CTA */
+  .cta {
+    text-align: center;
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--mint) 100%);
+    border: 1.5px solid var(--lavender-strong);
+    border-radius: 26px;
+    padding: 44px 24px;
+    box-shadow: var(--shadow);
+  }
+  .cta p {
+    color: var(--muted);
+    font-size: 1.12rem;
+    max-width: 580px;
+    margin: 0 auto 26px;
+  }
+
+  /* Footer (ONLY Privacy Policy & Service Terms) */
+  footer {
+    border-top: 1.5px solid var(--line);
+    padding: 32px 0 44px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--muted);
+    font-size: 1rem; /* 16px min */
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .footer-links a {
+    color: var(--purple-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
+  }
+  .footer-links a:hover { color: var(--emerald-dark); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.08rem; }
+    section { padding: 38px 0; }
+    .state-panel, .scope-grid, .term-grid, .db-grid, .os-meta-grid, .q-pills {
+      grid-template-columns: 1fr;
+    }
+    .switcher, .reality-toggle { width: 100%; display: flex; }
+    .switcher button, .reality-toggle button { flex: 1; padding: 12px 14px; }
+    .avalanche-box, .reality-box { padding: 26px 20px; }
+    .nav-cta { padding: 9px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6b46c1"/>
+            <stop offset="100%" stop-color="#0d9468"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="url(#brandGrad)"/>
+        <rect x="14" y="14" width="16" height="16" rx="4" fill="#ede6f9"/>
+        <rect x="34" y="14" width="16" height="16" rx="4" fill="#e3f9f0"/>
+        <rect x="14" y="34" width="36" height="16" rx="4" fill="#ffffff" fill-opacity="0.95"/>
+      </svg>
+      <span>Business OS</span>
+    </div>
+    <a class="nav-cta" href="https://wa.me/919288174504?text=Hey%20Leah,%20I'm%20interested%20in%20the%20BusinessOS%20setup">WhatsApp →</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <!-- HERO -->
+    <section class="hero reveal is-visible">
+      <span class="eyebrow">⚡ Business Operating System</span>
+      <h1>Stop running your business from your memory.</h1>
+      <p class="hero-kicker">Custom built for small teams.</p>
+      <p>When leads, projects, tasks and payments live across chats, folders and someone's head, the founder becomes the person holding everything together.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/919288174504?text=Hey%20Leah,%20I'm%20interested%20in%20the%20BusinessOS%20setup">Talk on WhatsApp →</a>
+      </div>
+    </section>
+
+    <!-- OPTION 1: TOP INTERACTIVE — THE GROUP CHAT AVALANCHE -->
+    <section class="reveal">
+      <div class="avalanche-box">
+        <h2 class="section-title">The Delegation Black Hole</h2>
+        <p class="lead-dark">A task gets assigned in a group chat. Five minutes later, it's gone. Tap below to watch it happen.</p>
+
+        <div class="chat-stage" id="chatStage">
+          <div class="chat-bar">
+            <span>Team Group Chat</span>
+            <span>8 members</span>
+          </div>
+          <div class="chat-feed" id="chatFeed" aria-live="polite">
+            <div class="chat-placeholder">Tap <strong>“Assign task in chat”</strong> to see how work disappears.</div>
+          </div>
+          <div class="avalanche-status" id="avalancheStatus">
+            Buried under everyday chat in under 2 minutes. Good luck finding it at 4:00 PM.
+          </div>
+        </div>
+
+        <div class="os-rescue-card" id="osRescueCard" aria-live="polite">
+          <div class="os-rescue-title">✓ Same task — inside Business OS</div>
+          <div class="os-meta-grid">
+            <div class="os-meta-item">
+              <span class="os-meta-label">Task</span>
+              <span class="os-meta-val">Send revised quote to Client X</span>
+            </div>
+            <div class="os-meta-item">
+              <span class="os-meta-label">Owner &amp; Deadline</span>
+              <span class="os-meta-val">Ravi · Today, 4:00 PM</span>
+            </div>
+            <div class="os-meta-item">
+              <span class="os-meta-label">Status</span>
+              <span class="os-meta-val done">In Progress (Visible to all)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="avalanche-controls">
+          <button class="btn-mint" id="assignBtn" type="button">Assign task in chat</button>
+          <button class="btn-mint" id="rescueBtn" type="button" hidden>Now put it in Business OS →</button>
+          <button class="btn-ghost" id="replayBtn" type="button" hidden>Replay demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER SWITCHER -->
+    <section class="reveal">
+      <h2 class="section-title">From “Where is that?” to “There it is.”</h2>
+      <p class="section-lead">The point isn't to give your team more software to learn. It's to give recurring work a clear home, a clear owner and a visible status.</p>
+      <div class="switcher" role="tablist" aria-label="Operational reality">
+        <button class="active" type="button" data-state="chaos">Before</button>
+        <button type="button" data-state="clear">After</button>
+      </div>
+      <div class="state-panel">
+        <div class="card tint-lavender" data-copy="chaos">
+          <h3>Everything is somewhere.</h3>
+          <p>“Did we send the proposal?”<br>“Who was handling that?”<br>“Was the payment followed up?”</p>
+          <p class="muted">The answer exists — but finding it takes digging.</p>
+        </div>
+        <div class="card tint-mint" data-copy="clear" hidden>
+          <h3>Everything has a home.</h3>
+          <p>Lead → owner → status<br>Project → owner → status<br>Payment → status → next action</p>
+          <p class="muted">A status update takes one look instead of an archaeological expedition.</p>
+        </div>
+        <div class="card">
+          <h3>What changes?</h3>
+          <p>Less chasing. Less “I thought you were doing it.” Less information trapped inside conversations.</p>
+          <p class="muted">You get a clearer picture of what's happening without becoming the human notification system.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE CORE AREAS -->
+    <section class="reveal">
+      <h2 class="section-title">Three places to look. No detective work.</h2>
+      <p class="section-lead">Your setup includes three core areas designed around how your business actually works. Tap any card to peek inside.</p>
+      <div class="grid db-grid">
+        <div class="card tint-lavender db-card" role="button" tabindex="0" aria-expanded="false">
+          <span class="pill">01</span>
+          <h3>Clients</h3>
+          <p>Know where every client stands.</p>
+          <div class="db-detail">Keep client information, conversations and current status together so you don't have to reconstruct the relationship from old messages.</div>
+          <div class="db-hint">Tap to open details</div>
+        </div>
+        <div class="card tint-mint db-card" role="button" tabindex="0" aria-expanded="false">
+          <span class="pill">02</span>
+          <h3>Projects</h3>
+          <p>See what's active, delayed or waiting.</p>
+          <div class="db-detail">Give each project a visible place, owner and status so the next conversation starts with context.</div>
+          <div class="db-hint">Tap to open details</div>
+        </div>
+        <div class="card tint-lavender db-card" role="button" tabindex="0" aria-expanded="false">
+          <span class="pill">03</span>
+          <h3>Tasks</h3>
+          <p>Know who owns what and what's due.</p>
+          <div class="db-detail">Turn “someone needs to do this” into a visible responsibility with a deadline and status.</div>
+          <div class="db-hint">Tap to open details</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT YOU GET -->
+    <section class="reveal">
+      <h2 class="section-title">What you get</h2>
+      <p class="section-lead">A focused build, not a giant software implementation project.</p>
+      <div class="grid scope-grid">
+        <div class="card tint-lavender">
+          <span class="pill">01</span>
+          <h3>Mapping &amp; planning</h3>
+          <p>A targeted look at how your team talks and works, so the setup fits your actual workflow.</p>
+        </div>
+        <div class="card tint-mint">
+          <span class="pill">02</span>
+          <h3>Custom operating system</h3>
+          <p>Three core databases structured around the information your business needs to keep visible.</p>
+        </div>
+        <div class="card tint-mint">
+          <span class="pill">03</span>
+          <h3>5-working-day delivery</h3>
+          <p>The build starts after the advance payment and completed intake details are received.</p>
+        </div>
+        <div class="card tint-lavender">
+          <span class="pill">04</span>
+          <h3>Handover</h3>
+          <p>Short prerecorded videos plus one consolidated revision round.</p>
+        </div>
+      </div>
+      <p class="quote">Manual data entry, business process consulting and SOP writing are outside the build scope. We build the system; your team puts the information into it.</p>
+    </section>
+
+    <!-- CLEAR TERMS -->
+    <section class="reveal">
+      <h2 class="section-title">Clear terms. No mystery.</h2>
+      <div class="grid term-grid">
+        <div class="card tint-mint">
+          <h3>₹10,000 flat fee</h3>
+          <p>50% advance reserves the build window. The remaining 50% is due before handover.</p>
+        </div>
+        <div class="card tint-lavender">
+          <h3>5 working days</h3>
+          <p>The build window starts once the advance payment and completed intake details are received.</p>
+        </div>
+        <div class="card tint-lavender">
+          <h3>After handover</h3>
+          <p>Live support, if genuinely necessary, is available at ₹1,000/hour by prior appointment.</p>
+        </div>
+        <div class="card tint-mint">
+          <h3>Additional work</h3>
+          <p>Anything outside the agreed architecture or included revision is quoted separately and booked in advance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq reveal">
+      <h2 class="section-title">Questions you might have</h2>
+      <details>
+        <summary>How much time will this require from me?</summary>
+        <p>Less than 45 minutes for the structured intake, assuming the required information is readily available. The build work happens after that.</p>
+      </details>
+      <details>
+        <summary>What if my team isn't tech-savvy?</summary>
+        <p>The system is designed for low-friction use, with views focused on the work each person needs to see. Short prerecorded videos are provided at handover.</p>
+      </details>
+      <details>
+        <summary>Do I get a revision?</summary>
+        <p>Yes. One consolidated revision round is included within the agreed architecture.</p>
+      </details>
+      <details>
+        <summary>Can you add something beyond the included setup?</summary>
+        <p>Additional features or structural changes can be quoted separately and booked in advance.</p>
+      </details>
+      <details>
+        <summary>What happens if I delay sending information?</summary>
+        <p>The build window depends on receiving the required information, access and approvals. Delays can pause the build and may affect the available build slot.</p>
+      </details>
+    </section>
+
+    <!-- OPTION 2: BOTTOM INTERACTIVE — THE 3-QUESTION REALITY CHECK -->
+    <section class="reveal">
+      <div class="reality-box" id="realityBox">
+        <h2 class="section-title">One task. Three questions. Zero chasing.</h2>
+        <p class="section-lead">Switch between Group Chat and Business OS, then tap any question to see how fast you get an answer.</p>
+
+        <div class="reality-toggle" role="tablist" aria-label="Compare Group Chat vs Business OS">
+          <button type="button" id="modeChat" class="active-chat" aria-selected="true">Group Chat</button>
+          <button type="button" id="modeOS" aria-selected="false">Business OS</button>
+        </div>
+
+        <div class="reality-task-banner">
+          Task: Send revised quote to Client X
+        </div>
+
+        <div class="q-pills" role="group" aria-label="Task questions">
+          <button type="button" class="q-pill selected" data-q="owner">Who owns this?</button>
+          <button type="button" class="q-pill" data-q="deadline">When is it due?</button>
+          <button type="button" class="q-pill" data-q="status">Is it done yet?</button>
+        </div>
+
+        <div class="reality-answer" id="realityAnswer" aria-live="polite">
+          <strong>Group Chat Answer</strong>
+          Scroll through 90 messages to see who replied “okay” two days ago.
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="reveal">
+      <div class="cta">
+        <h2 class="section-title">Ready to stop being the human notification system?</h2>
+        <p>Let's look at how your business currently handles leads, projects, tasks and follow-ups.</p>
+        <a class="btn" href="https://wa.me/919288174504?text=Hey%20Leah,%20I'm%20interested%20in%20the%20BusinessOS%20setup">Talk on WhatsApp →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Service Terms</a>
+    </div>
+    <p>Built around how your business actually works.</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => observer.observe(el));
+
+// OPTION 1: Group Chat Avalanche
+const chatFeed = document.getElementById('chatFeed');
+const chatStage = document.getElementById('chatStage');
+const avalancheStatus = document.getElementById('avalancheStatus');
+const osRescueCard = document.getElementById('osRescueCard');
+const assignBtn = document.getElementById('assignBtn');
+const rescueBtn = document.getElementById('rescueBtn');
+const replayBtn = document.getElementById('replayBtn');
+
+let avalancheTimers = [];
+
+function clearTimers() {
+  avalancheTimers.forEach(t => clearTimeout(t));
+  avalancheTimers = [];
+}
+
+function runAvalanche() {
+  clearTimers();
+  chatStage.hidden = false;
+  osRescueCard.classList.remove('show');
+  avalancheStatus.classList.remove('show');
+  assignBtn.hidden = true;
+  rescueBtn.hidden = true;
+  replayBtn.hidden = true;
+
+  chatFeed.innerHTML = '';
+
+  const taskMsg = document.createElement('div');
+  taskMsg.className = 'msg msg-task';
+  taskMsg.innerHTML = '<span class="msg-sender">You (Task Assigned)</span>Ravi, please send the revised quote to Client X by 4:00 PM today.';
+  chatFeed.appendChild(taskMsg);
+
+  const noise = [
+    { sender: 'Meera', text: 'Good morning everyone! ☀️' },
+    { sender: 'Arjun', text: 'Anyone ordering lunch from the cafe?' },
+    { sender: 'Priya', text: 'Forwarded the updated brochure PDF here.' },
+    { sender: 'Kiran', text: 'Ok noted 👍' }
+  ];
+
+  noise.forEach((item, index) => {
+    const timer = setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'msg msg-noise';
+      el.innerHTML = `<span class="msg-sender">${item.sender}</span>${item.text}`;
+      chatFeed.appendChild(el);
+      if (index === 1) {
+        taskMsg.classList.add('buried');
+      }
+      if (index === noise.length - 1) {
+        avalancheStatus.classList.add('show');
+        rescueBtn.hidden = false;
+      }
+    }, (index + 1) * 520);
+    avalancheTimers.push(timer);
+  });
+}
+
+assignBtn.addEventListener('click', runAvalanche);
+
+rescueBtn.addEventListener('click', () => {
+  clearTimers();
+  chatStage.hidden = true;
+  osRescueCard.classList.add('show');
+  rescueBtn.hidden = true;
+  replayBtn.hidden = false;
+});
+
+replayBtn.addEventListener('click', () => {
+  runAvalanche();
+});
+
+// Before / After switcher
+document.querySelectorAll('[data-state]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-state]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const state = btn.dataset.state;
+    document.querySelectorAll('[data-copy]').forEach(card => {
+      card.hidden = card.dataset.copy !== state;
+    });
+  });
+});
+
+// Expandable DB cards
+document.querySelectorAll('.db-card').forEach(card => {
+  const hint = card.querySelector('.db-hint');
+  const toggle = () => {
+    const next = card.getAttribute('aria-expanded') !== 'true';
+    card.setAttribute('aria-expanded', next);
+    if (hint) hint.textContent = next ? 'Tap to close details' : 'Tap to open details';
+  };
+  card.addEventListener('click', toggle);
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggle();
+    }
+  });
+});
+
+// OPTION 2: 3-Question Reality Check
+const realityBox = document.getElementById('realityBox');
+const modeChat = document.getElementById('modeChat');
+const modeOS = document.getElementById('modeOS');
+const realityAnswer = document.getElementById('realityAnswer');
+const qPills = document.querySelectorAll('.q-pill');
+
+let currentMode = 'chat';
+let currentQ = 'owner';
+
+const realityCopy = {
+  chat: {
+    label: 'Group Chat Answer',
+    owner: 'Scroll through 90 messages to see who replied “okay” two days ago.',
+    deadline: 'Mentioned somewhere on Tuesday… maybe 4:00 PM? Hard to tell.',
+    status: 'No idea. Time to text “Any update on this?” for the third time.'
+  },
+  os: {
+    label: 'Business OS Answer',
+    owner: 'Ravi — assigned directly to his Today view with zero ambiguity.',
+    deadline: 'Today, 4:00 PM — visible on the team board for everyone.',
+    status: 'Done ✓ — updated cleanly without a single follow-up message.'
+  }
+};
+
+function renderReality() {
+  const data = realityCopy[currentMode];
+  realityAnswer.innerHTML = `<strong>${data.label}</strong>${data[currentQ]}`;
+  realityAnswer.style.animation = 'none';
+  void realityAnswer.offsetWidth;
+  realityAnswer.style.animation = '';
+}
+
+modeChat.addEventListener('click', () => {
+  currentMode = 'chat';
+  realityBox.classList.remove('os-mode');
+  modeChat.classList.add('active-chat');
+  modeChat.setAttribute('aria-selected', 'true');
+  modeOS.classList.remove('active-os');
+  modeOS.setAttribute('aria-selected', 'false');
+  renderReality();
+});
+
+modeOS.addEventListener('click', () => {
+  currentMode = 'os';
+  realityBox.classList.add('os-mode');
+  modeOS.classList.add('active-os');
+  modeOS.setAttribute('aria-selected', 'true');
+  modeChat.classList.remove('active-chat');
+  modeChat.setAttribute('aria-selected', 'false');
+  renderReality();
+});
+
+qPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    qPills.forEach(p => p.classList.remove('selected'));
+    pill.classList.add('selected');
+    currentQ = pill.dataset.q;
+    renderReality();
+  });
+});
+</script>
+</body>
+</html>
